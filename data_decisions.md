@@ -121,3 +121,106 @@ Source: parent relays of Kamel's words, Oct 16 2026. Local only, no push until h
 - Oct 16 9:22 PM Kamel: missing = 1080 YTS. The 8 blank 3D rows (12298,12386,12581,13215,13216,13217,13220,13222) = 1080p, group YTS (log-only; site stores no group field, same as existing YTS rows). Not extended to non-3D rows.
 - Oct 16 9:30 PM Kamel: missing = 1080 YTS applied to 16 blank-quality English rows (12104,12118,12150,12232-12239,12263,12499,12545,12575,12583), YTS log-only. 6961 Ragnarok and 7097 The Originals left blank row-q: they already have per-season quality in sq (his 7:26-7:28 PM decisions). Year(12)/cast(9) blanks NOT applied: no stored IMDb id on the 10 series/anime rows; 3392/3998 have ids but OMDb cast N/A.
 - Oct 16 9:31 PM Kamel: '1080 YTS if missing' was ONLY for 3D films. The 16 non-3D blank-quality rows set at 9:30 PM were REVERTED to blank (12104,12118,12150,12232-12239,12263,12499,12545,12575,12583). The 8 3D rows stay 1080p.
+
+## Oct 21 2026
+- Kamel: radio screenshots have NO overlap; count every row distinct; exact-title duplicates reported side-by-side, NOT written twice ("المتكرر لا تكتبهوش") - keep one entry per exact title, variants stay. 567 rows - 10 dupes = 557 radio entries.
+- Kamel: العصفور 1974 (8094) and العصفور 1972 (12711) = two DIFFERENT films, keep both.
+- Kamel: Quiet.Were.Filming.2021 = سكوت حنصور (2001, elcinema 1010026, Chahine, Latifa). NEW arabic-movie row 2001.
+- Kamel quality rule (1:44-1:45 PM): his film folders = 1080p unless folder name says 720; when his copy beats the site's, REPLACE (7 film upgrades approved). Overrides his per-case word now general.
+- Kamel: The Rivals Of Amziah King excluded (American). Short-film label = "فيلم قصير". دور البطولة year = 2005 (Al-Jazirah 29-3-2005).
+- Kamel 👍: وداعا بونابرت keeps the YTS BluRay copy.
+- Ramadan folders 1:53 PM: ذات الخال = existing 11992 fill 1080p; عمو فؤاد ويا الأجداد = NEW 1985 (elcinema 2018666) 1080p rm=1; Aalam.waraa = فوازير عالم ورق ورق ورق = existing 12035 fill 720p (his stated 720 overrides 1080 default). النادي الدولي = NEW program row 1970 (elcinema 2096467, سمير صبري) 1080p, goes to البرامج (existing program category).
+- Kamel 2:01 PM: "in Arabic content we write the source" (Shahid/WatchiT/Yango...). FACT: no source field exists on any row today. Proposed new hidden field src on new Arabic rows; pending his clarification.
+- Plays (8 folders): fills on 10186/10152/10080/10066/10120 (1080p). NEW: الزيارة انتهت 1983 (1080p WatchiT), شاهد ماشفش حاجة 1976 (1080p NF), ريا وسكينة (year conflict 1982 elcinema vs 1984 folder - ASKED).
+- Series (17): upgrades 11713 (2160p), 11322 (1080p); fills 10867 (720p), 10984 (1080p), 10823 (720p), 10978 (1080p). NEW: المحامية عصمت 1990, رفقاء أيها الأبناء 1984, الستات ما يعملوش كده 1995, نفق الشيطان 2008 (4 named seasons - card shape ASKED), القصة الكاملة anthology (لعبة جهنم + بني مزار, card shape ASKED), طالع نازل 2026, بنج كلي 2026, تحت السن/Underage 2026, للعدالة وجه آخر 2026 (TOD). DEFERRED: خمسين خمسين 2026 (still airing, his word).
+- Kamel 2:10 PM: foreign films + series folders still coming; master status + consolidated plan sent to parent 2:12 PM.
+- OneDrive 1-44..1-48 archived and verified.
+- Kamel 2:14 PM Q1: ONE card each for نفق الشيطان and القصة الكاملة, seasons/stories as per-season posters inside. Site supports natively (22 rows use ss); small optional per-season name label to be added at build for the named seasons (زهرة الخشخاش etc.).
+- Kamel 2:15 PM 👍: per-season NAME field approved - season slots will show story/season names (زهرة الخشخاش، بني مزار...) under the posters. Include at build.
+- CORRECTION 2:16 PM: شاهد ما شافش حاجة and ريا و سكينة plays ALREADY EXIST (rows 10103 [1976] and 10093 [1982]) - earlier search missed spelling variants (ماشفش/ما شافش, وسكينة/و سكينة). They become quality fills, not new rows. الزيارة انتهت verified truly absent -> stays the only new play. Plays plan now 7 fills + 1 new. ريا و سكينة row year 1982 = elcinema, folder "1984" wrong -> Q2 moot, year stays 1982.
+- CORRECTION 2:18 PM: earlier play row citations were the 0-based id field, not 1-based row numbers (off by one). Correct mapping: المحظوظ.وأنا=row 10187, كوكو شانيل=row 10153, تخاريف=row 10081, المتزوجون=row 10067, مدرسة المشاغبين=row 10121 (row 10151 "مدرسة المشاغبين شاهد" is a DIFFERENT recording, untouched), شاهد ما شافش حاجة=row 10103, ريا و سكينة=row 10093. الزيارة انتهت = the only new play. All 7 fills land on q-blank rows. From now on always cite BOTH row number and id field.
+- 2:20 PM: Kamel wants side-by-side site-vs-folder quality for ALL repeated titles. Sent plays (7 fills), series (2 upgrades/4 fills/1 no-change), films (7 upgrades/1 fill) with verified row+id pairs. All older citations confirmed as id-field (off by one) - corrected everywhere.
+- 2:20 PM Kamel format rule: lists show ORIGINAL folder name first, then site's exact row title + year + site-vs-folder quality; NEW and REPEATED clearly separated. Applied to plays/series/films. Series recount correction: 7 repeated + 9 new + 1 deferred = 17 (not "12 new").
+- Kamel 2:24 PM (decode PENDING confirmation) - CORRECTED MAPPING 2:26 PM: this answer was to the PLAYS repeated list, NOT films. Plays 1-3 (المحظوظ وأنا، كوكو شانيل، تخاريف) = take his folder copy (fill, as planned). Plays 4-7 (المتزوجون، مدرسة المشاغبين، شاهد ما شافش حاجة، ريا و سكينة) = keep BOTH copies inside ONE card, old copy labeled 1080; مدرسة المشاغبين also has a colored (ملونة) version. Needs the versions-list feature if confirmed. FILMS repeated (8) still UNANSWERED; the العصفور reading is void. Nothing applied.
+- Kamel 2:34 PM films answer: items 1-5 (الصعاليك، هي فوضى، أنا لحبيبي، لص بغداد، الأصليين) = folder copy (replacements, as approved). Item 6: YTS "Bittersweet (2010)" = عسل أسود 2010, a DIFFERENT film from سكر مر (Sokkar.Morr) - each its own card. MY ERROR CORRECTED: I had matched Bittersweet to سكر مر (both films share the English title "Bittersweet"). Catalogue: عسل أسود = row 9841 / id 9840 (2010, 1080p) - already on site at same quality as his YTS folder -> NO action. سكر مر row 9800 / id 9799 gets single-folder upgrade 720p->1080p (Sokkar.Morr STARZ). Items 7 (العصفور) + 8 (دعوة للزواج) still unanswered.
+- Kamel 2:34 PM (second message): films 7 العصفور + 8 دعوة للزواج = folder copy. FILMS REPEATED FULLY DECIDED: 1-5,7,8 = folder copy (7 replacements: الصعاليك HD->1080p, هي فوضى HD->1080p, أنا لحبيبي 1080p->2160p, لص بغداد 720p->1080p, الأصليين 720p->1080p, العصفور HD->1080p + 1 fill دعوة للزواج blank->1080p); 6 = عسل أسود no action (already 1080p) + سكر مر upgrade 720p->1080p. Open: plays 4-7 both-in-one-card confirmation; Q3 بلاغ dup; Q4 القصاص type; Q5 source field.
+- Kamel 2:50 PM (decode pending): عسل أسود (row 9841 / id 9840) is NOT no-action - card gets TWO versions: new YTS 1080p (his folder) + existing site copy 1080p (which he says is from Shahid). Uses the versions-list feature. Supersedes my 2:34 "no action" note.
+- Kamel 2:59 PM: خمسين خمسين 2026 (Khamseen.Khamseen.S01.1080p.YANGO, elcinema 2094747) UN-DEFERRED - include in this batch even though still airing. Also: the "still-airing Mona Zaki series" = طالع نازل (was never excluded, already in new-series list).
+- Kamel 3:16 PM "موافق": APPROVED the 7 repeated series plan as listed (قلب مفتوح 1080p->2160p; اللص والكلاب 720p->1080p; بلاغ للنائب العام: قصة حب fill 720p; سنوات الشقاء والحب fill 1080p; أولاد الأكابر fill 720p; سفر الأحلام fill 1080p; ورد على فل وياسمين no change). Series repeated = fully decided. Still open: Q3 بلاغ dup (re-asked 3:15), Q4 القصاص, Q5 source field, plays 4-7 + عسل أسود confirmations.
+- Kamel 3:18 PM "تمام" Q3 CLOSED: بلاغ للنائب العام - keep row 10868/id 10867 (full card), HIDE row 13060/id 13059 (hd=10868's survivor id at build), fill 720p WatchiT on row 10868 (part of approved series plan).
+- Kamel 3:32 PM foreign films: TWO screenshots (archived OneDrive 1-49 + 1-50, verified by name). His rule confirmed for foreign films: "فى متكرر طبق القاعده" - repeats follow the standing rule (replace when his copy is better; 1080 unless tagged 720; same-title dupes keep best). Screenshot 2 bottom row (Wo De Lao Ban) fully visible - likely the end, he said "final?".
+- Foreign films match: 54 folders total. REPEATED 9: Gunche (equal), Notting Hill (equal), Spotlight (equal), Super Mario Galaxy Movie (equal 2160p), Click 1080p->2160p, Dead Poets Society 1080p->2160p, Little Miss Sunshine 1080p->2160p, The Breakfast Club 1080p->2160p, The Longest Ride 1080p->2160p (5 upgrades covered by طبق القاعده). NEW 40 titles incl. Moana 2026 live-action (NOT the 2016 row), The Breadwinner 2026 (NOT the 2017 row), The Runner 2026 (NOT 2015 row). FLAGS: Spider-Man Brand New Day 2x2160p (standard + IMAX = versions candidates); End of Oak Street 2x2160p tie; Unabomber 1080p+2160p keep 2160p; Mayday + Fall 2 Deadpoint keep 2160p; "Runner (2026)" shot1 vs "The Runner (2026)" shot2 = probable same film in two folders - verify at build; Meine Teuflisch Gute Freundin = German section.
+- Kamel 3:37 PM: one more foreign-films folder between Spotlight and Tenzing: The Fix (2026) [2160p] [4K] [WEB] [YTS.GG] - NOT on site -> NEW 2160p. Crop archived OneDrive 1-51. Foreign films now 55 folders / 41 new titles.
+- Kamel 3:39 PM: The End of Oak Street = keep the PSA 10bit HDR/DV copy. Spider-Man Brand New Day = IMAX 2160p copy ONLY (single copy, no versions card). Open: Runner/The Runner same-film question.
+- Kamel 4:03 PM: "Runner (2026)" and "The Runner (2026)" = two DIFFERENT films, two cards. FOREIGN FILMS FULLY DECIDED: 55 folders = 9 repeated (4 equal no-change: Gunche/Notting Hill/Spotlight/Mario Galaxy; 5 upgrades to 2160p: Click/Dead Poets Society/Little Miss Sunshine/Breakfast Club/Longest Ride) + 42 new titles (Runner + The Runner both new, Oak Street=PSA, Spider-Man=IMAX only, Mayday/Fall2/Unabomber keep 2160p). Build-time: IMDb zero-mistakes pass on all new identities.
+- Kamel 4:36 PM foreign series screenshot (OneDrive 1-52, 26 folders visible): Kaijuu 8 S02 EXCLUDED per his word. Chicago Med folder = ALL seasons 1080p (his caption, decode unconfirmed). WWII with Tom Hanks = 1080p (inner file S01E15 x265-ELiTE).
+
+## 2026-10-21 ~16:40 - Kamel confirmations (via parent)
+- Q1 plays 4-7 versions-in-one-card CONFIRMED: المتزوجون, مدرسة المشاغبين +colored, شاهد ما شافش حاجة, ريا و سكينة; old copy labeled 1080p. Requires versions data field + renderer change at build.
+- عسل أسود (row 9841 / id 9840): NO versions, YTS 1080p copy only, single. Supersedes earlier two-versions decode.
+- ريا وسكينة year: "like the site" = KEEP 1982 (row 10093 / id 10092). Folder said 1984; elcinema = 1982. Closed.
+- القصاص 1983 (row 10461 / id 10460): LEAVE AS SITE HAS IT, no type move. It is an OLD site row (k=t:القصاص:1983, n=10829), NOT from any folder he sent. His folder "El Qesas.1080p.SHAHID.TEEFA" = القصص (The Stories) 2025, a different NEW work (elcinema 2097177). Closed.
+- Kaijuu 8 S02: EXCLUDED from foreign series batch (25 active).
+- WWII with Tom Hanks inner file: "S01E15 1080p x265-ELiTE[EZTVx.to]".
+
+## 2026-10-21 ~16:55 - Source column review (Q4) + kids batch
+- SOURCE COLUMN FOUND: master workbook "1-4-Kamel_Spotlight_All_Collections_Final Copy" (OneDrive Instinct folder) > sheet "Arabic Films Source" > column I = المصدر. Headers (A-K): التسلسل, اسم الفيلم, اسم الفيلم الاصلى, الابطال, المؤلف, المخرج, السنة, الجودة, المصدر, ملاحظات, التصنيف. ~2,710 data rows (last ~row 2710). Sampled source values: WEB-DL, السينما.كوم, غير محدد, IMedia.Movies, SHOFHA / WEB-DL, OSN / WEB-DL. Top rows (2-5) blank = partial coverage. Some I values contradict name tags (NF in name vs السينما.كوم in source) - HIS column wins per zero-mistakes.
+- مسلسلات و مسرحيات workbook (9 sheets incl. مسرحيات, سهرات, مسلسلات اذاعية): NO المصدر column (has المساحة/نوع الملف/الجودة etc.). Source column = Arabic FILMS only.
+- افلام عربى جديدة + افلام عربى قديمة workbooks: single-column raw names, no source column.
+- Site movies.json today: NO source field on any row. Build work needed: new data field + card renderer (public, per Kamel). Proposal: show المصدر as-is, blank when empty/غير محدد.
+- KIDS (Logy/Lia) batch 4:40 PM screenshot (OneDrive 1-53): 8 folders, ALL ll per his caption + Meine Teuflisch Gute Freundin joins them. NEW 7: Camp Rock 3 (2026, 1080p), Descendants Wicked Wonderland (2026, 1080p), Hoppers (2026, 2160p), Kuroko No Basket Pack (anime - pack structure unclear), LEGO Disney Princess Magical Mayhem (2026, 2160p), Minions Monsters (2026, 2160p), Toy Story 5 (2026, 2160p). REPEATED 1: The Nightmare Before Christmas (site row 12603 / id 12602, ll=en, 720p) -> upgrade 2160p. Camp Rock 1+2 exist (rows 966, 967, 720p, NOT ll-flagged).
+
+## 2026-10-21 ~17:01 - Series/plays workbook source-in-quality review (Kamel 4:58 PM)
+- Workbook مسلسلات و مسرحيات.xlsx (OneDrive Private folder, id ...!2872, 172KB, 9 sheets) downloaded read-only via OneDrive internal API, parsed locally.
+- Kamel CONFIRMED right: الجودة column embeds source/platform text, in exactly 3 sheets:
+  * مسلسلات عربية قديمة: 774 series rows, 772 with value, 109 distinct (TVRip/YouTube/Dubai/ZAKRAYAT/ART/ICFLIX/Maspero/Watchit/Shahid/STC/AWAN/AGMAN/TELive/Dailymotion/TELEGRAM/BLACK IRIS/STARZ/VIU + Web-DL + 720p/1080p/576p + HEVC mixes; 2 blank).
+  * مسلسلات عربية جديدة: 418 rows, 401 with value, 77 distinct (SHAHID, Watch IT, NF, Amazon, OSN+, STARZ, STC, TOD, TWIST, VIU, VUE, Yango, YouTube, Dubai, Imedia, Shoof, WK, ADT, STARPLAY, NETFILIX[sic]; 17 blank).
+  * رمضان زمان: 83 rows, 82 with value, 20 distinct (Maspero, Qahira wy ElNas, Watch it, ART, WEB-DL, YouTube, Dubai, VCD; 1 blank). NOTE: its quality column header is literally "A".
+  Total: 1,255 series rows with source+quality mixed in one column.
+- Other sheets have NO quality/source column: مسرحيات (170 plays), مسرحيات التليفزيون (31), سهرات تليفزيونية (412), مسلسلات اذاعية (188), افلام التليفزيون (97), برامج (30). But some NAMES carry tags: مسرحيات 12 rows (SHAHID/WatchIt/TvRip/WEB-DL), سهرات 22 rows (Watch IT/WatchIt/Arab-TorrenTs.NeT), برامج 1 row.
+- Split proposal (build, deterministic, zero-guess): quality = resolution regex (2160/1080/720/576/480p); rip type lexicon (WEB-DL variants, TVRip, HDTV, DVD, VHS, VCD, RadioRip); codec HEVC; source = platform lexicon (Shahid/WatchIt/NF/Amazon/OSN+/STARZ/STC/TOD/TWIST/VIU/VUE/Yango/YouTube/Dubai/ART/ICFLIX/Maspero/Qahira wy ElNas/ZAKRAYAT/AWAN/AGMAN/TELive/Dailymotion/TELEGRAM/BLACK IRIS/STARPLAY/ADT/WK/Shoof/Imedia). Typo map: NETFILIX->Netflix, ICFILIX->ICFLIX, Duabi->Dubai, 7020p->720p, 720o->720p, WatchIT/Watch iT/WATCH-IT->WatchIt, You Tube->YouTube. Leftovers -> review list, never guessed.
+- CAVEATS: (1) a second same-name workbook exists (May 8, 2025) - reviewed the current Aug 31 one. (2) The two workbooks I opened in Excel Online today now show lastModified 13:56 UTC today (Excel Online touch on open); navigation only, no cell edits made, content verified intact by full parse.
+
+## 2026-10-21 ~17:21 - Foreign source mechanism finding (Kamel 5:19 PM "زي الأجنبي / YTS")
+- VERIFIED live v2.64: NO source/release-group field on any of 13,228 rows; "YTS" nowhere in data or code. His belief that foreign cards show YTS is factually wrong.
+- What exists: ~170 foreign rows carry rip-type text INSIDE the quality badge: DVDRip ~88, BDRip ~38, WEBRip 9, HDRip 10, WEB-DL 3, BRRip 3. Examples: row 7/id 6 "10 Items or Less"=DVDRip, row 402/id 401=BDRip, row 1799/id 1798=WEB-DL, row 759/id 758=WEBRip.
+- Recommendation relayed: new src field rendered in the SAME badge slot as those foreign rip-tags (not stuffed into q, keeps quality filter clean). Awaiting his confirm (review item 7).
+- 5:21 PM: ONE final consolidated plan sent to parent: 826 new rows + ~190 existing-row actions across 13 categories; 7-item review list for Kamel. All parked for ابدأ/ارفع.
+
+## 2026-10-21 ~17:26 - Review list ANSWERED (Kamel 5:23-5:25 PM via parent)
+1. Kuroko No Basket Pack = ONE anime series card. DECIDED.
+2. Chicago Med = all seasons (folder "+Chicago Med 2015-"), 1080p. DECIDED (new row).
+3. Partial single-episode folders (A Tale of Two Cities S01E01, Dark Matter S02E01, WWII S01E15) = add as-is. DECIDED.
+4. MHA: Vigilantes = CONFLICT FLAGGED: his word "S01 only / الجزء الاول بس" vs folder name "My.Hero.Academia.Vigilantes.S02.DUAL-AUDIO.JAP-ENG.1080p.10bit.WEBRip.2CH" (verbatim from screenshot 1-52, folder names only, no inner files visible). TMDB/MAL/Crunchyroll confirm the show HAS 2 seasons (S02 premiered Jan 2026). Recording S01 when files are S02 = identity mistake. Held for his clarification; default = keep title out of this build if unresolved.
+5. Grey's Anatomy = ALL seasons up to S23 (his word). Site row 6917 sn=17 720p -> seasons to 23; S23 1080p (his folder) via per-season sq at build. DECIDED.
+6. Source badge: badge slot next to quality, dedicated src field. APPROVED.
+- Logy & Lia tab spelling: stays parked.
+
+## Batch 9 - Egyptian radio works (Oct 21, 2026)
+- Source: 18 folder screenshots (Kamel, via parent attachments), 573 raw rows transcribed to build/radio_raw/*.txt.
+- 4 exact folder duplicates dropped (صفقة مع الشيطان/الخطة الرهيبة/السم القاتل/مين كان يصدق) -> 569 rows.
+- Kamel's pair rulings (parent 7:00 PM): السندباد/المتهم رقم واحد/تقاليع الستات/الثلاثة المدهشين = duplicates, one card each (الثلاثة المدهشين ep=2: نسخة مجمعة = ج1+ج2). الوهم = TWO works (كرم مطاوع cast vs زيزي/سمير cast, k r:الوهم and r:الوهم+). رويابيكا vs أحلام روبابيكا = TWO works.
+- Held for Kamel (build/radio_spec2.json held2, 6 works): cross-prefix بوليسية pairs الطعنة القاتلة + القتيل الغامض; same-title ambiguous pairs أيام زمان (برنامج vs تمثيلية) + الانتقام/الأنتقام (تمثيلية vs سهرة بوليسية).
+- Held as site-dups (held_site, 19 works): titles already on site as sb=radio arabic-series rows (ids in spec) - awaiting parent decision skip-vs-append.
+- 490 rows appended: ids 13494-13983, n 27087-27576, c=radio, details.subtype in {تمثيلية 271, بوليسية 131, مسلسل 41, أخرى 37, برنامج 5, سهرة 5}, q blank, y None, p blank (title cards), lg=Arabic, co=[Egypt], sn=0, ep=count.
+- Cast cleanups: كرم مطاوع-folder single-string casts split into 2-word names; episode descriptions removed from cast (مين ولا مين؟, عجبي, أيام زمان).
+- Site has 182 pre-existing sb=radio rows under c=arabic-series - radio section UI must surface both sets (flagged to parent).
+
+## Batch 9b - radio pair rulings (Oct 21, 2026, parent 7:03 PM)
+- الطعنة القاتلة: DIFFERENT works per Kamel -> two cards ids 13984 (تمثيلية بوليسية) + 13985 (سهرة بوليسية).
+- القتيل الغامض: DIFFERENT works per Kamel -> two cards ids 13986 + 13987 (both سهرة بوليسية; 2nd folder label carries promo word الرائعة).
+- 19 site-dup radio works SKIPPED (parent confirmed) - recorded in radio_spec2.json held_site_skipped with site ids.
+- أيام زمان pair + الانتقام/الأنتقام pair still held (Kamel being asked) - 4 works in held2.
+- Radio section UI: one section surfacing both 182 sb=radio arabic-series rows and c=radio rows (parent confirmed).
+- Site now 13,988 rows. Radio total 494.
+
+## 2026-10-21 radio held pairs - Kamel's final rulings (via parent 7:32-7:41 PM)
+- الانتقام/الأنتقام (تمثيلية vs سهرة بوليسية) = ONE work, one card; label سهرة بوليسية. Appended id 13989 (n 27582), title spelled الانتقام.
+- أيام زمان (برنامج 2ep vs تمثيلية 1ep) = same work, one card, ep=2. Appended id 13988 (n 27581), subtype برنامج; the two episode titles (صورة من حياة القاهرة عام 1815 / صورة من حياة مصر عام 1907) kept in details.eps (they are episode names, not cast).
+- held2 in radio_spec2.json now fully resolved. Radio total: 496 c=radio rows + 182 legacy sb=radio.
+
+## 2026-10-21 src field (Kamel's rule via parent 7:44 PM): source = platform/rip tags from original folder names; blank when no tag; never guess; count blanks in final report.
+- Series: 994 rows from مسلسلات و مسرحيات.xlsx الجودة (values as-is minus resolution). 16 matched-no-tag blank; 229 workbook rows unmatched (build/src_series_nomatch.json).
+- Films/plays: 23 rows from batch-1..8 folder names in transcript (YANGO/SHAHID/STARZ/STC/WCHT/WatchiT/NF/WEB-DL/WEBRip). Release groups (POWER/47SOUL/TEEFA/PSA...) and ARABY excluded; resolution stripped.
+- YTS-sourced rows stay BLANK (no-YTS-on-site rule): 13228 الوداع يا بونابرت, 9389 أنا لحبيبي, 9905 لص بغداد, 10152 كوكو شانيل.
+- Totals: arabic-movie 20/3383 with src; play 7/196; arabic-series 994.

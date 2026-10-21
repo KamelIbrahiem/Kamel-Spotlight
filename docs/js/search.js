@@ -35,7 +35,7 @@ export function suggest(query) {
 export const filterAndSort = (list, f) => {
   let r = list.filter((m) => !m.hd &&
     (f.ll || f.sub || !m.ll) &&   // Logy/Lia rows live only in their own tab (and Cartoons/Anime), never in the foreign Movies/Series lists
-    (!f.type || f.type.includes(m.c)) && (!f.ll || (f.ll === "*" ? !!m.ll : m.ll === f.ll)) && (!f.sub || (["cartoon", "anime"].includes(f.sub) ? m.fl.includes(f.sub) : f.sub === "movie" ? m.c === "arabic-movie" && !m.sb : f.sub === "series" ? m.c === "arabic-series" && !m.sb : m.sb === f.sub)) &&
+    (!f.type || f.type.includes(m.c)) && (!f.radio || m.c === "radio" || m.sb === "radio") && (!f.rsub || m.rs === f.rsub) && (!f.ll || (f.ll === "*" ? !!m.ll : m.ll === f.ll)) && (!f.sub || (["cartoon", "anime"].includes(f.sub) ? m.fl.includes(f.sub) : f.sub === "movie" ? m.c === "arabic-movie" && !m.sb : f.sub === "series" ? m.c === "arabic-series" && !m.sb : m.sb === f.sub)) &&
     (!f.genre || m.g.includes(canonGenre(f.genre))) &&
     (!f.quality || m.q === f.quality || (m.sq && m.sq[f.quality]) || (f.quality === "3D" && m.fl.includes("3d"))) && (!f.ramadan || (f.ramadan === "1" ? (m.rm || m.rz) : String(m.rz) === f.ramadan)) && (!f.country || m.co.includes(f.country)) && (!f.rated || m.rd === f.rated) &&
     (!f.era || (m.y && m.y >= f.era && m.y < f.era + 10)) &&

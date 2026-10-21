@@ -19,7 +19,7 @@ export function home() {
   for (const m of all) for (const g of m.g) gen[g] = (gen[g] || 0) + 1;
   const genres = Object.entries(gen).sort((a, b) => b[1] - a[1]).slice(0, 14);
   const isSer = (m) => m.c === "series" || m.c === "arabic-series";
-  const movies = all.filter((m) => !isSer(m) && m.c !== "other"), series = all.filter(isSer);
+  const movies = all.filter((m) => !isSer(m) && m.c !== "other" && m.c !== "radio"), series = all.filter(isSer);
   const tonight = pick(top(movies, 300));   // hero comes from movies only; the type tag is shown on it
   return `<section class="hero"><div><small>${t("pickTitle")}</small><h1 dir="auto">${esc(tonight.t)} <em>${tonight.y ?? ""}</em></h1>
       <p>${typeTag(tonight)} ${tonight.g.map((g) => esc(gname(g))).join(" · ")}${tonight.r ? ` · &#9733; ${tonight.r.toFixed(1)}` : ""}</p>
@@ -36,10 +36,10 @@ export function home() {
 export function library(kind, params) {
   const T2 = kind === "all" ? params.get("type") || "" : "";
   const LT = kind === "logy" ? params.get("type") || "" : "";   // Logy & Lia tab: All / Movies / Series
-  const f = { type: kind === "all" && TYPES[T2] ? TYPES[T2] : kind === "logy" && ["movies", "series"].includes(LT) ? TYPES[LT] : TYPES[kind], country: params.get("country") || "", ramadan: params.get("ramadan") || "", rated: params.get("rated") || "", genre: params.get("genre") || "", quality: params.get("quality") || "",
+  const f = { type: kind === "all" && TYPES[T2] ? TYPES[T2] : kind === "logy" && ["movies", "series"].includes(LT) ? TYPES[LT] : TYPES[kind], radio: kind === "radio", rsub: kind === "radio" ? params.get("rsub") || "" : "", country: params.get("country") || "", ramadan: params.get("ramadan") || "", rated: params.get("rated") || "", genre: params.get("genre") || "", quality: params.get("quality") || "",
     sub: kind === "arabic" ? params.get("sub") || "" : ({ cartoons: "cartoon", anime: "anime" })[kind] || "", ll: kind === "logy" ? params.get("sub") || "*" : "", era: +params.get("era") || 0, minRating: +params.get("min") || 0, sort: params.get("sort") || "", watch: params.get("watch") || "" };
   const q = params.get("q") || "";
-  const filtered = !!(q || f.genre || f.quality || f.era || f.minRating || f.country || f.rated || f.ramadan || f.watch || (f.sub && kind === "arabic") || (kind === "logy" && f.ll !== "*"));
+  const filtered = !!(q || f.genre || f.quality || f.era || f.minRating || f.country || f.rated || f.ramadan || f.watch || (f.sub && kind === "arabic") || f.rsub || (kind === "logy" && f.ll !== "*"));
   if (!f.sort && filtered && !q) f.sort = "rated";   // plain list keeps sheet order; any filter defaults to Highest rated
   const base = q ? search(q) : store.movies;
   const list = filterAndSort(base, f);
@@ -53,7 +53,11 @@ export function library(kind, params) {
   const SUBS = [["", "all"], ["movie", "movies"], ["series", "series"], ["play", "plays"], ["program", "programs"], ["ev", "evenings"], ["radio", "radioSeries"], ["tvm", "tvMovies"]];
   const abase = kind === "arabic" ? filterAndSort(store.movies, { type: TYPES.arabic }) : [];
   const subCount = (v) => v ? filterAndSort(abase, { sub: v }).length : abase.length;
-  const subBar = kind === "arabic" ? `<div class="subbar">${SUBS.map(([v, k]) => { const p = new URLSearchParams(params); p.delete("page"); v ? p.set("sub", v) : p.delete("sub"); return `<a class="chip ${f.sub === v ? "on" : ""}" href="#/${kind}${p.toString() ? "?" + p : ""}">${t(k)} <small>${subCount(v).toLocaleString()}</small></a>`; }).join("")}</div>` : "";
+  const radioTotal = kind === "arabic" ? store.movies.filter((m) => m.c === "radio" || m.sb === "radio").length : 0;
+  const subBar = kind === "arabic" ? `<div class="subbar">${SUBS.map(([v, k]) => { if (v === "radio") return `<a class="chip" href="#/radio">${t("radio")} <small>${radioTotal.toLocaleString()}</small></a>`; const p = new URLSearchParams(params); p.delete("page"); v ? p.set("sub", v) : p.delete("sub"); return `<a class="chip ${f.sub === v ? "on" : ""}" href="#/${kind}${p.toString() ? "?" + p : ""}">${t(k)} <small>${subCount(v).toLocaleString()}</small></a>`; }).join("")}</div>` : "";
+  const rbase = kind === "radio" ? filterAndSort(store.movies, { radio: true }) : [];
+  const rcount = {}; for (const m of rbase) rcount[m.rs || ""] = (rcount[m.rs || ""] || 0) + 1;
+  const rBar = kind === "radio" ? `<div class="subbar">${[["", t("all")], ...Object.entries(rcount).sort((a, b) => b[1] - a[1])].map(([v, n]) => { const p = new URLSearchParams(params); p.delete("page"); v ? p.set("rsub", v) : p.delete("rsub"); return `<a class="chip ${f.rsub === v ? "on" : ""}" href="#/radio${p.toString() ? "?" + p : ""}">${esc(v || n)} <small>${(v ? n : rbase.length).toLocaleString()}</small></a>`; }).join("")}</div>` : "";
   const LS = [["*", "all"], ["de", "german"], ["en", "english"]];
   const lbase = kind === "logy" ? store.movies.filter((m) => m.ll && !m.hd) : [];
   const lcount = (v) => v === "*" ? lbase.length : lbase.filter((m) => m.ll === v).length;
@@ -63,7 +67,7 @@ export function library(kind, params) {
   const tcount = (k) => filterAndSort(base, { ...f, type: TYPES[k], sort: "" }).length;
   const typeBar = kind === "all" && q ? `<div class="subbar">${[["", "all"], ["movies", "movies"], ["series", "series"], ["plays", "plays"], ["programs", "programs"]].map(([v, k]) => { const p = new URLSearchParams(params); p.delete("page"); v ? p.set("type", v) : p.delete("type"); return `<a class="chip ${T2 === v ? "on" : ""}" href="#/all?${p}">${t(k)} <small>${tcount(v || "all").toLocaleString()}</small></a>`; }).join("")}</div>` : "";
   const nAct = ["genre", "quality", "era", "minRating", "watch", "ramadan"].filter((k) => f[k]).length;
-  return `${subBar}${lBar}${ltBar}${typeBar}<button class="fbtn" type="button" data-fbtn>&#9776; ${t("filtersBtn")}${nAct ? ` <b>${nAct}</b>` : ""}</button><div class="filters" data-kind="${kind}">
+  return `${subBar}${lBar}${ltBar}${typeBar}${rBar}<button class="fbtn" type="button" data-fbtn>&#9776; ${t("filtersBtn")}${nAct ? ` <b>${nAct}</b>` : ""}</button><div class="filters" data-kind="${kind}">
     ${sel("genre", t("genre"), genres.map((g) => [g, gname(g)]), f.genre)}
     ${sel("quality", t("quality"), quals.map((x) => [x, x]), f.quality)}
     ${sel("ramadan", t("ramadan"), [["1", t("all")], ...ramYears.map((y) => [y, y])], f.ramadan)}
@@ -103,23 +107,24 @@ export async function title(id) {
     [t("country"), m.co.map((c) => link(c, "country=" + encodeURIComponent(c))).join("")],
     [t("rated"), d.rated ? link(d.rated, "rated=" + encodeURIComponent(d.rated)) : ""],
     [t("boxOffice"), esc(d.bo)], [t("awards"), esc(d.aw)],
-    [t("quality"), sqText(m) || (m.q ? link(m.q, "quality=" + encodeURIComponent(m.q)) : "") + (m.fl.includes("3d") && m.q !== "3D" ? (m.q ? " \u00b7 " : "") + link("3D", "quality=3D") : "")],
-    [t("seasons"), Array.isArray(d.seasons) && d.seasons.length ? d.seasons.join(", ") : ""], [t("episodes"), m.ep && m.c.includes("series") ? String(m.ep) : ""], [t("ramadan"), m.rz ? link(t("ramadan") + " " + m.rz + " (" + m.rh + " \u0647\u0640)", "ramadan=" + m.rz) : (m.rm ? link(t("ramadan"), "ramadan=1") : "")], [t("language"), esc(m.lg)], [t("spoken"), esc(d.spoken)], [t("mediaType"), m.sb && typeKey(m) ? esc(t(typeKey(m))) : link(m.c.includes("series") ? t("seriesOne") : t("movie"), "")],
-    [t("contentType"), esc(typeKey(m) ? t(typeKey(m)) : t("other-t"))],
+    [t("quality"), (sqText(m) || (m.q ? link(m.q, "quality=" + encodeURIComponent(m.q)) : "") + (m.fl.includes("3d") && m.q !== "3D" ? (m.q ? " \u00b7 " : "") + link("3D", "quality=3D") : "")) + (m.src && m.src !== "غير محدد" ? ((sqText(m) || m.q) ? " · " : "") + esc(m.src) : "")],
+    [t("versions"), Array.isArray(m.vr) && m.vr.length ? m.vr.map((x) => `<span class="chip">${esc([x.q, x.s === "نسخة قديمة" ? t("vrOld") : x.s].filter(Boolean).join(" · "))}</span>`).join("") : ""],
+    [t("seasons"), Array.isArray(d.seasons) && d.seasons.length ? d.seasons.join(", ") : ""], [t("episodes"), m.ep && (m.c.includes("series") || m.c === "radio") ? String(m.ep) : ""], [t("ramadan"), m.rz ? link(t("ramadan") + " " + m.rz + " (" + m.rh + " \u0647\u0640)", "ramadan=" + m.rz) : (m.rm ? link(t("ramadan"), "ramadan=1") : "")], [t("language"), esc(m.lg)], [t("spoken"), esc(d.spoken)], [t("mediaType"), m.c === "radio" ? esc(m.rs || "") : m.sb && typeKey(m) ? esc(t(typeKey(m))) : link(m.c.includes("series") ? t("seriesOne") : t("movie"), "")],
+    [t("contentType"), m.c === "radio" ? esc(t("radio")) : esc(typeKey(m) ? t(typeKey(m)) : t("other-t"))],
     ["IMDb ID", d.imdb ? `<a href="https://www.imdb.com/title/${esc(d.imdb)}/" target="_blank" rel="noopener">${esc(d.imdb)}</a>` : ""],
     ["TMDb ID", d.tmdb ? esc(d.tmdb) : ""], [t("notes"), esc(d.notes)],
   ].filter((r) => r[1]);
   const bdUrl = d.bd ? "https://image.tmdb.org/t/p/w1280" + d.bd : "";
   const hero = `<div class="bdrop">${m.p ? `<div class="bd-blur" style="background-image:url('${esc(m.p)}')"></div>` : ""}${bdUrl ? `<div class="bd-img" style="background-image:url('${esc(bdUrl)}')"></div>` : ""}<div class="bd-fade"></div></div>`;
   return `<article class="detail">${hero}<div class="dhead">${m.p ? `<img class="dposter" src="${esc(m.p)}" alt="" onerror="this.remove()">` : ""}
-    <div><h1 dir="auto">${esc(m.t)} <em dir="ltr">${Array.isArray(m.ss) && m.ss.length > 1 ? m.ss[0].y + "\u2013" + m.ss[m.ss.length - 1].y : (m.y ?? "")}</em></h1>${m.o ? `<p class="orig" dir="auto">${esc(m.o)}</p>` : ""}${m.pc ? `<p class="orig">${t("photo")}: Wikimedia Commons (${esc(m.pc)})</p>` : ""}
+    <div><h1 dir="auto">${esc(m.t)} <em dir="ltr">${Array.isArray(m.ss) && m.ss.length > 1 && m.ss[0].y && m.ss[m.ss.length - 1].y ? m.ss[0].y + "\u2013" + m.ss[m.ss.length - 1].y : (m.y ?? "")}</em></h1>${m.o ? `<p class="orig" dir="auto">${esc(m.o)}</p>` : ""}${m.pc ? `<p class="orig">${t("photo")}: Wikimedia Commons (${esc(m.pc)})</p>` : ""}
     <p class="meta">${m.r ? `<span class="rate">&#9733; ${m.r.toFixed(1)}</span> <small>(${(m.v || 0).toLocaleString()} ${t("imdbVotes")})</small>` : ""} ${m.rt ? `${m.r ? " · " : ""}${m.rt} ${t("min")}` : ""}</p>
     <div class="chips">${chips(m.g, "g")}</div>${ratingWidget(id)}${parts.length ? `<div class="chips">${parts.map(([f, i]) => `<a class="chip gold" href="#/collections/f/${i}">&#128218; ${esc(getLang() === "ar" && f.ar ? f.ar : f.n)}</a>`).join("")}</div>` : ""}
     <p><a class="btn" href="${yt}" target="_blank" rel="noopener">&#9654; ${t("trailer")}</a> <button class="btn ghost ${isWatched(id) ? "on" : ""}" data-watch="${id}">${isWatched(id) ? "&#10003; " + t("watchedOne") : "&#9744; " + t("markWatched")}</button> <button class="btn ghost" data-fav="${id}">${isFav(id) ? "&#9829; " + t("faved") : "&#9825; " + t("fav")}</button> <button class="btn ghost" data-addlist="${id}">+ ${t("addToList")}</button></p></div></div>
-    ${Array.isArray(m.ss) && m.ss.length ? `<h3>${t("seasons")}</h3><div class="sstrip">${m.ss.map((s) => `<div class="ss"><div class="ssp">${s.p ? `<img src="${esc(s.p)}" alt="" loading="lazy" onerror="this.remove()">` : `<span dir="auto">${esc(m.t)}</span>`}</div><b>${getLang() === "ar" ? "\u062c" : "S"}${s.n}</b><small>${s.y ?? ""}</small></div>`).join("")}</div>` : ""}
+    ${Array.isArray(m.ss) && m.ss.length ? `<h3>${t("seasons")}</h3><div class="sstrip">${m.ss.map((s) => `<div class="ss"><div class="ssp">${s.p ? `<img src="${esc(s.p)}" alt="" loading="lazy" onerror="this.remove()">` : `<span dir="auto">${esc(m.t)}</span>`}</div><b>${getLang() === "ar" ? "\u062c" : "S"}${s.n}</b><small>${s.y ?? ""}</small>${s.t ? `<small class="ssn" dir="auto">${esc(s.t)}</small>` : ""}</div>`).join("")}</div>` : ""}
     ${d.plot ? (getLang() === "ar" && d.plot_ar ? `<h3>${t("plot")}</h3><p class="plot" dir="rtl">${esc(d.plot_ar)}</p><p class="mt-note">${t("machineTr")}</p>` : `<h3>${t("plot")}</h3><p class="plot">${esc(d.plot)}</p>`) : ""}
     ${Array.isArray(d.qt) && d.qt.length ? `<h3>${t("quote")}</h3>${d.qt.map((x) => `<blockquote class="quote" ${x.lang === "ar" ? 'dir="rtl"' : ""}><p>&ldquo;${esc(x.q)}&rdquo;</p><footer>${x.who ? "&mdash; " + esc(x.who) + " &middot; " : ""}${(x.src || []).map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" &middot; ")}</footer></blockquote>`).join("")}` : ""}
-    <h3>${t("cast")}</h3><div class="chips">${chips(m.a, "p")}</div>
+    ${m.a.length ? `<h3>${t("cast")}</h3><div class="chips">${chips(m.a, "p")}</div>` : ""}
     ${m.d.length ? `<h3>${t("director")}</h3><div class="chips">${chips(m.d, "p")}</div>` : ""}${m.w.length ? `<h3>${t("writer")}</h3><div class="chips">${chips(m.w, "p")}</div>` : ""}
     ${m.pr.length ? `<h3>${t("company")}</h3><div class="chips">${chips(m.pr, "c")}</div>` : ""}
     ${kws.length ? `<h3>${t("keywords")}</h3><div class="chips">${kws.map((k) => `<a class="chip" href="#/all?q=${encodeURIComponent(k)}">${esc(k)}</a>`).join("")}</div>` : ""}

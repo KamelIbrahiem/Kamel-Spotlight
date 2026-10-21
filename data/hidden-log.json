@@ -47,5 +47,12 @@
   "source": "Arabic TV workbook (file-5eae45ac), evenings tab",
   "reason": "Kamel 8:35 PM: same as 10464, remove from the site",
   "hd": "self (hidden, reversible: delete the hd key)"
+ },
+ {
+  "id": 13059,
+  "title": "بلاغ للنائب العام",
+  "source": "مسلسلات و مسرحيات workbook duplicate row",
+  "reason": "Kamel 3:18 PM تمام: keep row 10868/id 10867 (بلاغ للنائب العام: قصة حب) as the full card, hide 13059",
+  "hd": 10867
  }
 ]

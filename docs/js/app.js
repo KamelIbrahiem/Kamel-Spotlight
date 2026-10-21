@@ -8,14 +8,14 @@ import { toggleFav, toggleWatched, setRating, myRating, backend, owner, setOwner
 import { esc, $ } from "./ui.js";
 
 const view = $("#view"), qInput = $("#q"), sug = $("#suggest");
-const NAV = [["", "home"], ["movies", "movies"], ["series", "series"], ["arabic", "arabic"], ["cartoons", "cartoons"], ["anime", "anime"], ["logy", "logy"], ["collections", "collections"], ["discover", "discover"], ["favorites", "favorites"], ["lists", "lists"], ["stats", "stats"], ["health", "health"]];
+const NAV = [["", "home"], ["movies", "movies"], ["series", "series"], ["arabic", "arabic"], ["radio", "radio"], ["cartoons", "cartoons"], ["anime", "anime"], ["logy", "logy"], ["collections", "collections"], ["discover", "discover"], ["favorites", "favorites"], ["lists", "lists"], ["stats", "stats"], ["health", "health"]];
 
 function chrome() {
   document.title = CONFIG.siteName;
   $("#brandName").textContent = CONFIG.siteName.toUpperCase();
   $("#brandTag").textContent = CONFIG.tagline;
   $("#foot").innerHTML = `${esc(t("poweredBy"))} <b>${esc(CONFIG.credit)}</b><br><small class="tmdb">Cast data courtesy of TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</small><br><small class="tmdb">Film quotes: English Wikiquote (CC BY-SA 4.0) and the cited Arabic press sources, each linked on its title page.</small>`;
-  qInput.placeholder = t("search"); qInput.setAttribute("aria-label", t("aria_search")); $("#themeBtn").setAttribute("aria-label", t("aria_theme")); $("#menuBtn").textContent = "\u2630 " + t("sectionsBtn");
+  qInput.placeholder = t("search"); const al = $("#advLink"); if (al) al.textContent = "⚙ " + t("advSearch"); qInput.setAttribute("aria-label", t("aria_search")); $("#themeBtn").setAttribute("aria-label", t("aria_theme")); $("#menuBtn").textContent = "\u2630 " + t("sectionsBtn");
  
   $("#langBtn").textContent = getLang() === "ar" ? "EN" : "AR";
   const cur = location.hash.replace(/^#\/?/, "").split(/[/?]/)[0];
@@ -31,13 +31,15 @@ async function route() {
   try {
     if (p.get("q")) await ensureIndex();
     if (!seg[0]) view.innerHTML = V.home() + await V.monthRow().catch(() => "");
-    else if (["movies", "series", "arabic", "plays", "programs", "cartoons", "anime", "logy", "all"].includes(seg[0])) view.innerHTML = V.library(seg[0], p);
+    else if (seg[0] === "arabic" && p.get("sub") === "radio") { location.replace("#/radio"); return; }
+    else if (["movies", "series", "arabic", "plays", "programs", "cartoons", "anime", "logy", "all", "radio"].includes(seg[0])) view.innerHTML = V.library(seg[0], p);
     else if (seg[0] === "german") { location.replace("#/logy?sub=de"); return; }
     else if (seg[0] === "title") view.innerHTML = await V.title(+seg[1]);
     else if (seg[0] === "p") view.innerHTML = await V.person(seg[1]);
     else if (seg[0] === "c") view.innerHTML = V.company(seg[1]);
     else if (seg[0] === "g") { location.replace(`#/all?genre=${encodeURIComponent(seg[1])}`); return; }
     else if (seg[0] === "collections") view.innerHTML = await V.collectionsView(seg[1], seg[2]);
+    else if (seg[0] === "search") { view.innerHTML = await X.advanced(p); X.advInit(); }
     else if (seg[0] === "mood") view.innerHTML = X.mood(seg[1], p);
     else if (seg[0] === "wall") view.innerHTML = X.wall(p);
     else if (seg[0] === "tv") { view.innerHTML = await X.tv(); X.tvInit(); }
@@ -70,7 +72,7 @@ view.addEventListener("click", (e) => {
 view.addEventListener("click", (e) => { const b = e.target.closest("[data-fbtn]"); if (b) b.nextElementSibling.classList.toggle("open"); });
 $("#menuBtn").addEventListener("click", () => {
   const m = $("#modal"); m.hidden = false;
-  m.innerHTML = `<div class="sheet menu"><h3>${t("sectionsBtn")}</h3><div class="mgrid">${NAV.map(([h, k]) => `<a class="chip" href="#/${h}">${t(k)}</a>`).join("")}<a class="chip" href="#/mood">${t("mood")}</a><a class="chip" href="#/wall">${t("wall")}</a><a class="chip" href="#/tv">${t("tvMode")}</a><a class="chip" href="#/watched">${t("watched")}</a></div><button class="btn" data-close>${t("close")}</button></div>`;
+  m.innerHTML = `<div class="sheet menu"><h3>${t("sectionsBtn")}</h3><div class="mgrid">${NAV.map(([h, k]) => `<a class="chip" href="#/${h}">${t(k)}</a>`).join("")}<a class="chip" href="#/search">${t("advSearch")}</a><a class="chip" href="#/mood">${t("mood")}</a><a class="chip" href="#/wall">${t("wall")}</a><a class="chip" href="#/tv">${t("tvMode")}</a><a class="chip" href="#/watched">${t("watched")}</a></div><button class="btn" data-close>${t("close")}</button></div>`;
   m.onclick = (ev) => { if (ev.target === m || ev.target.closest("[data-close],a")) m.hidden = true; };
 });
 // favorites, lists
